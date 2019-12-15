@@ -29,11 +29,11 @@ cd /home/hacktech/hacktechpy.io/
 git pull
 sudo systemctl restart httpd
 ``` 
-* To view error logs of the server, become root and go to /
-'''
+* To view error logs of the server, become root and go to 
+```
 sudo -i
 /var/log/httpd/error_log
-'''
+```
 
 
 

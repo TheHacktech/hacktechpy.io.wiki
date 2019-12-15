@@ -11,11 +11,29 @@ The following is a list of things that should be done each year before applicati
 
 * Early December -- go into /home/hacktech/hacktechpy.io/hacktech/cur_year.py and change the year. 
 
-* Early December -- go into the database with `mysql -u hacktech -p hacktech2020 < sql/yearly_script.sql`. Enter in the email password. This will remove all applications from the DB so we can fill it with newer ones this year. 
+* To update the application date, go into /home/hacktech/hacktechpy.io/hacktech/cur_year.py. 
 
-* To close the applications, go into `/home/hacktech/hacktechpy.io/hacktech/modules/applications/routes.py`, 
-and comment out everything in the dashed lines. 
+* Early December -- go into the database with `mysql -u hacktech -p hacktech2020 < sql/yearly_script.sql`. Enter in the email password. This will remove all applications from the DB so we can fill it with newer ones this year.
 
+* Early December -- when everything above is done, make the website live by using the key to login
+
+```
+ssh -i hacktech.pem ec2-user@ec2-54-193-49-66.us-west-1.compute.amazonaws.com
+```
+
+Become root and restart
+
+```
+sudo -i
+cd /home/hacktech/hacktechpy.io/
+git pull
+sudo systemctl restart httpd
+``` 
+* To view error logs of the server, become root and go to /
+'''
+sudo -i
+/var/log/httpd/error_log
+'''
 
 
 
